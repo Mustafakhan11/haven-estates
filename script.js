@@ -681,7 +681,7 @@ document.addEventListener("DOMContentLoaded", () => {
   applyFilters();
 
   // Contact form handling
-  contactForm.addEventListener("submit", (event) => {
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const name = nameInput.value.trim();
@@ -706,6 +706,30 @@ document.addEventListener("DOMContentLoaded", () => {
     const propertyNote = selectedProperty
       ? ` about ${selectedProperty.title} in ${selectedProperty.city}`
       : "";
+
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+
+    try {
+      const response = await fetch("https://formspree.io/f/xljnapnp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          property: selectedProperty
+            ? `${selectedProperty.title}, ${selectedProperty.city}`
+            : "General Inquiry",
+        }),
+      });
+      if (!response.ok) throw new Error("Send failed");
+    } catch (error) {
+      showError("Sorry, your message was not sent. Please try again.");
+      return;
+    } finally {
+      submitButton.disabled = false;
+    }
 
     successText.textContent = `Thanks, ${name}! Your inquiry${propertyNote} has been received. Our team will follow up at ${email} soon.`;
     contactForm.hidden = true;
