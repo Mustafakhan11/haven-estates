@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mustafa Khan — Real Estate Listings</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="HavenEstates home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5 12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+            <path d="M9 21v-6h6v6" />
+          </svg>
+        </span>
+        Mustafa<span>khan</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-controls="site-nav"
+        aria-expanded="false"
+      >
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#listings" class="nav-link">Listings</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero & Search -->
+    <section class="hero">
+      <img src="c:\Users\hassa\OneDrive\Pictures\Travel_62_OBGA.Lock2019-B17_OverOwlerTorEngland_AdobeStock_169847039_Travel.jpg" alt="Mustafa Khan"
+      class="hero-image" alt="Modern luxury house">
+      <div class="container">
+        <div class="hero-copy">
+          <p class="eyebrow">Curated Residential Listings</p>
+          <h1>Find a home that fits your life</h1>
+          <p class="hero-subtitle">
+            Browse modern homes, lofts, and coastal villas across top cities. Filter by location and budget in seconds.
+          </p>
+        </div>
+
+        <form id="filter-form" class="search-bar" role="search" aria-label="Search properties">
+          <div class="search-field">
+            <label for="city-search">City</label>
+            <div class="input-with-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                type="text"
+                id="city-search"
+                placeholder="Search by city (e.g., Austin, Miami)..."
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="search-field">
+            <label for="price-filter">Price Range</label>
+            <select id="price-filter">
+              <option value="all">All Prices</option>
+              <option value="under-400k">Under $400,000</option>
+              <option value="400k-700k">$400,000 – $700,000</option>
+              <option value="700k-1m">$700,000 – $1,000,000</option>
+              <option value="over-1m">Over $1,000,000</option>
+            </select>
+          </div>
+
+          <div class="search-actions">
+            <button type="submit" class="btn btn-primary">Search</button>
+            <button type="button" id="reset-filters" class="btn btn-ghost">Reset</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Listings Grid -->
+    <section id="listings" class="section listings">
+      <div class="container">
+        <div class="listings-header">
+          <div>
+            <h2>Featured Properties</h2>
+            <p id="results-count" class="results-count" aria-live="polite">Showing 8 of 8 properties</p>
+          </div>
+
+          <div class="listings-controls">
+            <button
+              type="button"
+              id="favorites-toggle"
+              class="favorites-toggle"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z" />
+              </svg>
+              <span>Saved (<span id="favorites-count">0</span>)</span>
+            </button>
+
+            <div class="sort-control">
+              <label for="sort-select" class="sr-only">Sort properties</label>
+              <select id="sort-select">
+                <option value="default">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="property-grid" class="property-grid"></div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5 12 3l9 7.5" />
+              <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+              <path d="m9.5 12.5 5 5M14.5 12.5l-5 5" />
+            </svg>
+          </div>
+          <h3>No matching properties</h3>
+          <p>Try searching a different city or adjusting your price range.</p>
+          <button type="button" id="empty-reset" class="btn btn-secondary">Show All Listings</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-info">
+            <p class="eyebrow">Get in Touch</p>
+            <h2>Interested in a property?</h2>
+            <p>
+              Send us a message to schedule a private viewing, request floor plans, or ask any questions about our listings.
+            </p>
+
+            <ul class="info-list">
+              <li>
+                <span class="info-label">Office</span>
+                <span>420 Market Street, Suite 300</span>
+              </li>
+              <li>
+                <span class="info-label">Email</span>
+                <span>hello@havenestates.example</span>
+              </li>
+              <li>
+                <span class="info-label">Phone</span>
+                <span>(555) 234-8900</span>
+              </li>
+              <li>
+                <span class="info-label">Hours</span>
+                <span>Mon – Sat, 9:00 AM – 6:00 PM</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact-card">
+            <form id="contact-form" novalidate>
+              <div class="form-group">
+                <label for="name">Full Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="Your full name"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="you@example.com"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="property-select">Property of Interest</label>
+                <select id="property-select" name="property">
+                  <option value="">General Inquiry</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  placeholder="Tell us when you'd like to schedule a tour or what you're looking for..."
+                  required
+                ></textarea>
+              </div>
+
+              <p id="form-error" class="form-error" role="alert" hidden></p>
+
+              <button type="submit" class="btn btn-primary btn-full">Send Inquiry</button>
+            </form>
+
+            <div
+              id="form-success"
+              class="form-success"
+              role="status"
+              aria-live="polite"
+              hidden
+            >
+              <div class="success-icon" aria-hidden="true">&#10003;</div>
+              <h3>Inquiry Sent!</h3>
+              <p id="success-text"></p>
+              <button type="button" id="send-another" class="btn btn-secondary">
+                Send Another Message
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Property Details Modal -->
+  <div
+    id="property-modal"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-dialog">
+      <button
+        type="button"
+        id="modal-close"
+        class="modal-close"
+        aria-label="Close property details"
+      >
+        &times;
+      </button>
+
+      <div id="modal-media" class="modal-media"></div>
+
+      <div class="modal-body">
+        <div class="modal-top">
+          <div>
+            <p id="modal-price" class="modal-price"></p>
+            <h2 id="modal-title" class="modal-title"></h2>
+          </div>
+          <button
+            type="button"
+            id="modal-favorite-btn"
+            class="favorite-btn modal-favorite-btn"
+            aria-label="Save to favorites"
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="modal-meta" class="modal-meta"></div>
+
+        <p id="modal-description" class="modal-description"></p>
+
+        <div class="modal-section">
+          <h3>Amenities</h3>
+          <ul id="modal-amenities" class="amenities-list"></ul>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="modal-contact-btn" class="btn btn-primary">
+            Contact About Property
+          </button>
+          <button type="button" id="modal-dismiss-btn" class="btn btn-secondary">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Mustafa Khan. Sample listings for demonstration.</p>
+      <a href="#top" class="back-to-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
